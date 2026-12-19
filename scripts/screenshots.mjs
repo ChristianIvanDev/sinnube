@@ -159,6 +159,8 @@ const evaluate = async (expression) => {
 
 try {
   await send('Page.enable');
+  // El descargo ya aceptado, para que no tape las capturas
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: "try { localStorage.setItem('sinnube:descargo:v1', '2026-12-18') } catch {}" });
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 2, mobile: false });
   for (const scheme of ['claro', 'oscuro']) {
     await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme === 'oscuro' ? 'dark' : 'light' }] });

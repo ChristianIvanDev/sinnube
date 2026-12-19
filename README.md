@@ -35,6 +35,10 @@ Los sitios para «unir PDF gratis» suben tus documentos a un servidor ajeno: co
   <img alt="Comparador antes/después de una foto comprimida a WebP, con la lista de imágenes y el porcentaje de ahorro de cada una." src="docs/comprimir-claro.png">
 </picture>
 
+## Descargo de responsabilidad
+
+Quitar metadatos no garantiza que un archivo quede sin información personal, y comprimir, unir o dividir puede dar un resultado distinto al esperado. Revisa siempre el archivo resultante y guarda el original. Se usa bajo tu responsabilidad, tal cual y sin garantía. La página pide aceptar este aviso antes de usarla.
+
 ## Decisiones técnicas
 
 ### Formatos implementados a mano
@@ -42,7 +46,7 @@ Para demostrar que entiendo los formatos y no solo las librerías, lo que es peq
 
 - **Lector de EXIF** (`src/lib/exif.ts`): interpreta el TIFF interno en ambos órdenes de bytes (`II` y `MM`) dentro de JPG (APP1), PNG (`eXIf`) y WebP (RIFF). Extrae GPS, cámara, lente, fechas y autor, y detecta XMP, IPTC, comentarios y textos de PNG. No falla con archivos truncados.
 - **Limpieza sin pérdida** (`src/lib/strip.ts`): elimina los bloques de metadatos y copia los datos de la imagen tal cual. Conserva el perfil de color y reescribe la orientación en un EXIF mínimo de 36 bytes, porque sin ella las fotos verticales aparecerían giradas. En WebP apaga las banderas de `VP8X` y recalcula el tamaño del contenedor.
-- **Generador de ZIP** (`src/lib/zip.ts`): formato PKWARE con CRC-32, nombres UTF-8 y nombres repetidos resueltos. Usa el método «store»: PDF y fotos ya vienen comprimidos, así que comprimir otra vez cuesta tiempo y casi no ahorra.
+- **Empaquetador ZIP** (`src/lib/zip.ts`): formato PKWARE con CRC-32, nombres UTF-8 y nombres repetidos resueltos. Usa el método «store»: PDF y fotos ya vienen comprimidos, así que comprimir otra vez cuesta tiempo y casi no ahorra.
 - **Detección del tipo real** (`src/lib/sniff.ts`): por la firma de bytes, no por la extensión. Un texto renombrado a `.pdf` se rechaza.
 - **Rangos de páginas** (`src/lib/ranges.ts`): entiende cómo escribe una persona: guiones largos de Word, rangos abiertos, orden inverso y palabras como «impares» o «última».
 

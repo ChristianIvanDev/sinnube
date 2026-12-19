@@ -7,6 +7,7 @@ import { CompressTool } from './tools/CompressTool';
 import { ImagesToPdfTool } from './tools/ImagesToPdfTool';
 import { MetadataTool } from './tools/MetadataTool';
 import { TOOLS, toolFromHash, type ToolInfo } from './tools';
+import { Aviso, abrirDescargo } from './components/Aviso';
 
 function readTheme(): 'light' | 'dark' | null {
   try {
@@ -95,11 +96,20 @@ export default function App() {
       </div>
 
       <footer className="footer">
-        <span>Todo el procesamiento ocurre en tu navegador. Sin cuentas, sin servidores, sin rastreo.</span>
+        <span>Todo el procesamiento ocurre en tu navegador. Sin cuentas, sin servidores, sin rastreo. <button type="button" className="enlace-descargo" onClick={abrirDescargo}>Descargo de responsabilidad</button></span>
         <a href="https://github.com/ChristianIvanDev/sinnube" target="_blank" rel="noreferrer">
           Código abierto · MIT
         </a>
       </footer>
+      <Aviso
+        clave="sinnube:descargo:v1"
+        nombre="Sinnube"
+        fuenteOficial="el archivo resultante (ábrelo y revísalo)"
+        especificos={[
+          <><strong>Quitar metadatos no garantiza que el archivo quede sin información personal.</strong> Puede haber datos en el contenido mismo, en capas o en formatos que la herramienta no reconoce.</>,
+          <><strong>Guarda siempre tu archivo original.</strong> Comprimir, unir o dividir puede bajar la calidad o dar un resultado distinto al esperado.</>,
+        ]}
+      />
       <Toaster />
     </div>
   );
